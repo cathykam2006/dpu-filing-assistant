@@ -32,7 +32,112 @@ def _load_rag():
 
 answer, compliance, discovery, evaluate, ingest, irformat, llm, rules, schedules, search, verify = _load_rag()
 
-st.set_page_config(page_title="DPU Filing Assistant", page_icon="📑", layout="wide")
+st.set_page_config(page_title="DPU Filing Assistant", page_icon=":material/description:", layout="wide")
+
+# ------------------------------------------------------------------ look (styling only)
+OX, OX_DARK, PAPER, RULE, INK_, MUTE_ = "#8C2335", "#6E1A29", "#FBF8F2", "#E7E0D3", "#1D1A17", "#5F5850"
+DOC_ICON_ = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23F5E9E6'/%3E%3Crect x='22' y='14' width='22' height='29' rx='3' fill='%23fff' stroke='%23C99A9F' stroke-width='2'/%3E%3Crect x='17' y='19' width='22' height='29' rx='3' fill='%23fff' stroke='%238C2335' stroke-width='2.4'/%3E%3Cpath d='M22 27h12M22 32h12M22 37h8' stroke='%23C99A9F' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='45' r='9' fill='%238C2335'/%3E%3Cpath d='M44 49.5v-9m0 0-3.5 3.5m3.5-3.5 3.5 3.5' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+st.markdown(f"""<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button, .stApp td, .stApp th,
+.stApp summary, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp [data-baseweb="select"] div {{
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }}
+[data-testid="stMainBlockContainer"] {{ max-width: 1240px; padding-top: 3.2rem; }}
+[data-testid="stDeployButton"], [data-testid="stAppDeployButton"] {{ display: none; }}
+.stApp h2, .stApp h3 {{ letter-spacing: -.015em; color: {INK_}; }}
+
+/* letterhead header */
+.lhead {{ position: relative; border: 1px solid {RULE}; border-radius: 18px; padding: 30px 32px 22px; background: {PAPER};
+         overflow: hidden; margin-bottom: 8px; }}
+.lhead::before {{ content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: {OX}; }}
+.lhead::after {{ content: ""; position: absolute; right: 28px; top: 26px; width: 160px; height: 120px; opacity: .5; pointer-events: none;
+   background: repeating-linear-gradient(0deg, {RULE} 0 1.5px, transparent 1.5px 14px); mask-image: linear-gradient(90deg, transparent, #000); }}
+.lhead .eb {{ position: relative; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: {OX}; margin: 0; }}
+.stApp .lhead h1 {{ position: relative; font-size: clamp(28px, 3.6vw, 42px) !important; font-weight: 800 !important; letter-spacing: -.02em;
+   line-height: 1.08; margin: 8px 0 8px; padding: 0; color: {INK_} !important; }}
+.stApp .lhead h1 [data-heading-text] {{ color: {INK_} !important; }}
+.lhead [data-testid="stHeaderActionElements"] {{ display: none; }}
+.stApp .lhead p.sub {{ position: relative; font-size: 16px !important; line-height: 1.6; color: #45403A; max-width: 82ch; margin: 0; }}
+.stApp .lhead p.by {{ position: relative; font-size: 13.5px !important; color: {MUTE_}; margin: 10px 0 0; }}
+.lhead p.by b {{ color: {INK_}; }}
+.caps {{ position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid {RULE}; }}
+.cap {{ display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: {INK_}; background: #fff;
+       border: 1px solid {RULE}; border-radius: 999px; padding: 5px 12px 5px 9px; }}
+.cap svg {{ color: {OX}; flex: none; }}
+.cap.mode {{ background: {OX}; border-color: {OX}; color: #fff; }} .cap.mode svg {{ color: #fff; }}
+
+/* drag-and-drop area */
+[data-testid="stFileUploaderDropzone"] {{ display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  text-align: center; min-height: 230px; padding: 28px 20px; border: 2px dashed #CFA3A8; border-radius: 18px; background: {PAPER};
+  position: relative; cursor: pointer; transition: border-color .15s, background-color .15s, box-shadow .15s; }}
+[data-testid="stFileUploaderDropzone"]::before {{ content: "Drag and drop filings here"; display: block; padding-top: 74px; font-size: 18px;
+  font-weight: 700; color: {INK_}; background: url("__DOC__") center top / 64px 64px no-repeat; }}
+[data-testid="stFileUploaderDropzone"] > span::before {{ content: "PDF, Excel, Word, CSV or text. Add several at once, or"; display: block;
+  font-size: 13.5px; color: {MUTE_}; margin-bottom: 10px; }}
+[data-testid="stFileUploaderDropzone"] > span {{ position: static; }}
+[data-testid="stFileUploaderDropzone"] > span > button {{ position: static; background: {OX}; border-color: {OX}; color: #fff; border-radius: 10px;
+  min-height: 44px; padding: 0 20px; font-weight: 600; }}
+[data-testid="stFileUploaderDropzone"] > span > button p, [data-testid="stFileUploaderDropzone"] > span > button [data-testid="stIconMaterial"] {{ color: #fff; }}
+[data-testid="stFileUploaderDropzone"] > span > button:hover {{ background: {OX_DARK}; border-color: {OX_DARK}; }}
+[data-testid="stFileUploaderDropzone"] > span > button::after {{ content: ""; position: absolute; inset: 0; border-radius: 18px; }}
+[data-testid="stFileUploaderDropzoneInstructions"] {{ color: {MUTE_}; font-size: 13px; }}
+[data-testid="stFileUploaderDropzone"]:hover, [data-testid="stFileUploaderDropzone"]:focus-within {{
+  border-color: {OX}; border-style: solid; background: #F7EDEA; box-shadow: 0 0 0 4px #8C23351A; }}
+[data-testid="stFileUploaderDropzone"]:has([data-testid="stFileChips"]) {{ min-height: 0; padding: 16px; cursor: default; }}
+[data-testid="stFileUploaderDropzone"]:has([data-testid="stFileChips"])::before {{ content: "Drop more filings here, or use + to add";
+  padding-top: 0; background: none; font-size: 14px; font-weight: 600; color: {MUTE_}; }}
+[data-testid="stFileUploader"] [data-testid="stWidgetLabel"] p {{ font-weight: 700; font-size: 15px; color: {INK_}; }}
+/* main box: the panel itself says "Drag and drop filings here", so its label is kept for screen readers only */
+[class*="st-key-upload_"] [data-testid="stWidgetLabel"] {{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }}
+/* the other boxes take orders and question sets, not filings */
+[class*="st-key-orders_"] [data-testid="stFileUploaderDropzone"]::before {{ content: "Drag and drop the order or cover letter here"; }}
+.st-key-qset [data-testid="stFileUploaderDropzone"]::before {{ content: "Drag and drop a question set (CSV) here"; }}
+[class*="st-key-orders_"] [data-testid="stFileUploaderDropzone"] > span::before,
+.st-key-qset [data-testid="stFileUploaderDropzone"] > span::before {{ content: "or"; }}
+[class*="st-key-orders_"] [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileChips"])::before,
+.st-key-qset [data-testid="stFileUploaderDropzone"]:has([data-testid="stFileChips"])::before {{ content: "Drop another file here to add it"; }}
+[class*="st-key-orders_"] [data-testid="stFileUploaderDropzone"], .st-key-qset [data-testid="stFileUploaderDropzone"] {{ min-height: 190px; }}
+@media (max-width: 640px) {{ [data-testid="stFileUploaderDropzone"] {{ min-height: 200px; }} .lhead {{ padding: 26px 18px 18px; }}
+  .lhead::after {{ display: none; }} }}
+
+/* tabs: large and pinned while scrolling */
+[data-testid="stTabs"] [role="tablist"] {{ position: sticky; top: 0; z-index: 20; background: #fcfcfbF2; backdrop-filter: blur(6px);
+   border-bottom: 1px solid {RULE}; gap: 2px; padding-top: 6px; margin-top: 10px; }}
+[data-testid="stTabs"] [role="tab"] {{ min-height: 50px; padding: 0 13px; }}
+[data-testid="stTabs"] [role="tab"] p {{ font-size: 15px; font-weight: 600; color: {MUTE_}; }}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p {{ color: {INK_}; }}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] {{ height: 3px; border-radius: 3px 3px 0 0; }}
+
+/* figures, tables, expanders */
+[data-testid="stMain"] [data-testid="stMetric"] {{ background: #fff; border: 1px solid {RULE}; border-radius: 14px; padding: 14px 16px 12px; height: 100%; }}
+[data-testid="stMain"] [data-testid="stMetricLabel"] p {{ font-weight: 600; color: {MUTE_}; font-size: 13.5px; }}
+[data-testid="stMain"] [data-testid="stMetricLabel"], [data-testid="stMain"] [data-testid="stMetricLabel"] div,
+[data-testid="stMain"] [data-testid="stMetricLabel"] p {{ white-space: normal; overflow: visible; text-overflow: clip; }}
+[data-testid="stMain"] [data-testid="stMetricValue"] {{ font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: {INK_}; }}
+[data-testid="stElementContainer"]:has(> [data-testid="stMetric"]) {{ height: 100%; }}
+[data-testid="stMain"] [data-testid="stDataFrame"] {{ border-radius: 12px; overflow: hidden; }}
+[data-testid="stMain"] [data-testid="stExpander"] details {{ border-radius: 12px; border-color: {RULE}; background: #fff; }}
+[data-testid="stMain"] [data-testid="stExpander"] summary {{ min-height: 46px; }}
+[data-testid="stMain"] [data-testid="stExpander"] summary p {{ font-weight: 600; }}
+[data-testid="stChatInput"] > div {{ border-radius: 14px; }}
+
+/* sidebar */
+section[data-testid="stSidebar"] > div:first-child {{ background: {PAPER}; }}
+section[data-testid="stSidebar"] {{ border-right: 1px solid {RULE}; }}
+section[data-testid="stSidebar"] h2 {{ font-size: 18px; font-weight: 800; color: {INK_}; }}
+</style>""".replace("__DOC__", DOC_ICON_), unsafe_allow_html=True)
+
+
+def _ic(path):
+    return ("<svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' "
+            f"stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>{path}</svg>")
+
+
+CAPS = [(_ic("<path d='M14 3v4a1 1 0 0 0 1 1h4'/><path d='M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z'/>"),
+         "Cites the file and page"),
+        (_ic("<path d='M9 11l3 3L22 4'/><path d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/>"), "Automatic arithmetic checks"),
+        (_ic("<path d='M12 20h9'/><path d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/>"), "Drafts information requests"),
+        (_ic("<path d='M8 3 4 7l4 4'/><path d='M4 7h16'/><path d='m16 21 4-4-4-4'/><path d='M20 17H4'/>"), "Compares filings")]
 
 
 def secret(name: str, default=None):
@@ -77,7 +182,7 @@ ss.setdefault("eval", None)        # DataFrame of evaluation results
 
 # ------------------------------------------------------------------ access gate
 if not ss.unlocked:
-    st.title("📑 DPU Filing Assistant")
+    st.title("DPU Filing Assistant")
     pw = st.text_input("Access code", type="password")
     if pw and pw == secret("APP_PASSWORD"):
         ss.unlocked = True
@@ -134,10 +239,17 @@ with st.sidebar:
     st.caption("Created by Cathy Kam")
 
 # ------------------------------------------------------------------ upload
-st.title("📑 DPU Filing Assistant")
-st.caption("Drag in public filings (GAF/PGAF/OGAF, LDAF, rate cases, information-request responses). "
-           "Ask questions, pull key figures with automatic checks, draft information requests, "
-           "track responses and compare filings. Everything cites the file and page it came from.")
+_mode = ("No-AI mode: search and checks" if not AI else f"AI: {model_label}")
+_MODE_ICON = _ic("<circle cx='12' cy='12' r='9'/><path d='M12 8v4l3 2'/>")
+st.markdown(
+    "<div class='lhead'><p class='eb'>Regulatory filing review · Public filings only</p><h1>DPU Filing Assistant</h1>"
+    "<p class='sub'>Drag in public filings (GAF/PGAF/OGAF, LDAF, rate cases, information-request responses). "
+    "Ask questions, pull key figures with automatic checks, draft information requests, "
+    "track responses and compare filings. Everything cites the file and page it came from.</p>"
+    "<p class='by'>Created by <b>Cathy Kam</b></p><div class='caps'>"
+    + "<span class='cap mode'>" + _MODE_ICON + _mode + "</span>"
+    + "".join(f"<span class='cap'>{icon}{text}</span>" for icon, text in CAPS) + "</div></div>",
+    unsafe_allow_html=True)
 
 @st.cache_data(max_entries=24, ttl=3 * 3600, show_spinner=False)
 def read_file(name: str, data: bytes, _progress=None):
@@ -322,8 +434,9 @@ def add_to_drafts(new: pd.DataFrame) -> int:
 
 SEV = {"high": "🔴", "medium": "🟠", "low": "⚪"}
 
-tabs = st.tabs(["💬 Ask", "🔢 Key figures & checks", "📝 Draft IRs", "📬 Track responses",
-                "↔️ Compare filings", "✅ Compliance", "🎯 Evaluation"])
+tabs = st.tabs([":material/forum: Ask", ":material/calculate: Key figures & checks", ":material/edit_note: Draft IRs",
+                ":material/mark_email_read: Track responses", ":material/compare_arrows: Compare filings",
+                ":material/fact_check: Compliance", ":material/target: Evaluation"])
 
 # ================================================================== Ask
 with tabs[0]:
