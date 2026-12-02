@@ -5,11 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <title>DPU Filing Assistant | Cathy Kam</title>
   <meta name="description" content="Search utility filings, pull key figures with automatic checks, draft information requests and compare filings. Runs entirely in your browser; files never leave your device. Built by Cathy Kam." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📑</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z' fill='%238C2335'/%3E%3Cpath d='M8 12h8M8 16h6' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#8C2335" />
+  <style>
+    /* Loading preview: a still mock-up of the app's layout while Python starts in the browser */
+    #boot { position: fixed; inset: 0; z-index: 9999; display: flex; background: #fcfcfb; color: #1D1A17; overflow: hidden;
+            font: 16px/1.5 Inter, "Source Sans 3", system-ui, sans-serif; transition: opacity .4s ease; }
+    #boot.done { opacity: 0; pointer-events: none; }
+    #boot .side { flex: none; width: 300px; background: #FBF8F2; border-right: 1px solid #E7E0D3; padding: 72px 30px 0; }
+    #boot .main { flex: 1; min-width: 0; padding: 56px 40px 0; overflow: hidden; }
+    #boot .wrap { max-width: 1180px; margin: 0 auto; }
+    .sk { background: linear-gradient(90deg, #EFE9DE 25%, #F8F4ED 50%, #EFE9DE 75%); background-size: 200% 100%;
+          animation: shimmer 1.6s linear infinite; border-radius: 8px; }
+    .side .lbl { height: 14px; width: 45%; margin-bottom: 18px; } .side .in { height: 40px; margin-bottom: 18px; }
+    .side .p { height: 11px; margin-bottom: 9px; } .side .p.s { width: 70%; }
+    #boot .head { position: relative; border: 1px solid #E7E0D3; border-radius: 18px; padding: 30px 30px 20px; background: #FBF8F2; overflow: hidden; }
+    #boot .head::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: #8C2335; }
+    #boot .eb { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #8C2335; }
+    #boot h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; margin: 8px 0 8px; letter-spacing: -.02em; font-weight: 800; }
+    #boot .sub { color: #45403A; margin: 0; max-width: 82ch; }
+    #boot .caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #E7E0D3; }
+    #boot .caps .sk { height: 30px; width: 170px; border-radius: 999px; } #boot .caps .sk.on { background: #8C2335; animation: none; width: 210px; }
+    #boot .drop { margin-top: 16px; border: 2px dashed #CFA3A8; border-radius: 18px; background: #FBF8F2; height: 200px; display: grid; place-items: center; }
+    #boot .drop .ic { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 10px; } #boot .drop .t1 { height: 16px; width: 230px; margin: 0 auto 10px; }
+    #boot .drop .t2 { height: 40px; width: 110px; margin: 0 auto; border-radius: 10px; background: #8C2335; animation: none; }
+    #boot .tabs { display: flex; gap: 22px; padding: 22px 4px 12px; border-bottom: 1px solid #E7E0D3; }
+    #boot .tabs .sk { height: 14px; width: 110px; } #boot .tabs .sk.on { background: #8C2335; animation: none; width: 70px; }
+    #boot .chat { margin-top: 18px; height: 56px; border-radius: 14px; }
+    #boot .status { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
+                    background: #3B0F17; color: #fff; border-radius: 999px; padding: 10px 18px 10px 14px; box-shadow: 0 10px 30px #3B0F1740;
+                    font-size: 14px; max-width: calc(100% - 32px); }
+    #boot .spin { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #ffffff40; border-top-color: #fff; animation: spin .8s linear infinite; }
+    #boot .status small { display: block; color: #E3C6CA; font-size: 12px; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 760px) { #boot .side { display: none; } #boot .main { padding: 60px 16px 0; } #boot .tabs .sk:nth-child(n+4) { display: none; }
+      #boot .status { left: 16px; right: 16px; transform: none; border-radius: 16px; max-width: none; } }
+    @media (prefers-reduced-motion: reduce) { .sk, #boot .spin { animation: none; } }
+  </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.css" />
 </head>
 <body>
+  <div id="boot" role="status" aria-live="polite" aria-label="Loading the DPU Filing Assistant">
+    <div class="side" aria-hidden="true">
+      <div class="sk lbl"></div><div class="sk in"></div><div class="sk in"></div>
+      <div class="sk p"></div><div class="sk p"></div><div class="sk p s"></div>
+    </div>
+    <div class="main"><div class="wrap">
+      <div class="head">
+        <div class="eb">Regulatory filing review · Public filings only</div>
+        <h1>DPU Filing Assistant</h1>
+        <p class="sub">Ask questions, pull key figures with automatic checks, draft information requests, track responses and compare filings. Everything cites the file and page it came from.</p>
+        <div class="caps" aria-hidden="true"><span class="sk on"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+      </div>
+      <div class="drop" aria-hidden="true"><div><div class="sk ic"></div><div class="sk t1"></div><div class="sk t2"></div></div></div>
+      <div class="tabs" aria-hidden="true"><span class="sk on"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+      <div class="sk chat" aria-hidden="true"></div>
+    </div></div>
+    <div class="status"><span class="spin" aria-hidden="true"></span>
+      <span><span id="boot-step">Starting Python…</span><small>Runs in your browser in No-AI mode, so your filings never leave your device. The first visit takes a little while.</small></span></div>
+  </div>
   <div id="root"></div>
+  <script>
+  (() => {
+    const boot = document.getElementById("boot"), stepEl = document.getElementById("boot-step");
+    const steps = [[0, "Starting Python…"], [5000, "Installing pandas, the PDF reader and the search index…"],
+                   [15000, "Opening the app…"], [35000, "Still working. Slow connections can take up to a minute."]];
+    const timers = steps.map(([ms, text]) => setTimeout(() => { stepEl.textContent = text; }, ms));
+    const finish = () => { timers.forEach(clearTimeout); boot.classList.add("done"); setTimeout(() => boot.remove(), 450); };
+    const ready = () => document.querySelector("#root h1, #root [data-testid='stException'], #root [data-testid='stAlert']");
+    const watch = new MutationObserver(() => { if (ready()) { watch.disconnect(); finish(); } });
+    watch.observe(document.getElementById("root"), { childList: true, subtree: true });
+    setTimeout(() => { watch.disconnect(); finish(); }, 120000);   // never block the page for good
+    window.addEventListener("error", (e) => {
+      if (e.target && e.target.tagName === "SCRIPT") stepEl.textContent = "Couldn't load the app. Check your connection and refresh the page.";
+    }, true);
+  })();
+  </script>
   <noscript>This app runs Python in your browser, so it needs JavaScript turned on.</noscript>
   <script type="module">
     import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.js";
@@ -40,7 +112,7 @@
         // Same theme as .streamlit/config.toml on main
         streamlitConfig: {
           "theme.base": "light",
-          "theme.primaryColor": "#2a78d6",
+          "theme.primaryColor": "#8C2335",
           "theme.backgroundColor": "#fcfcfb",
           "theme.secondaryBackgroundColor": "#f3f2ee",
           "theme.textColor": "#0b0b0b",
