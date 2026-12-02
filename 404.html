@@ -5,38 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <title>DPU Filing Assistant | Cathy Kam</title>
   <meta name="description" content="Search utility filings, pull key figures with automatic checks, draft information requests and compare filings. Runs entirely in your browser; files never leave your device. Built by Cathy Kam." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z' fill='%238C2335'/%3E%3Cpath d='M8 12h8M8 16h6' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <meta name="theme-color" content="#8C2335" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z' fill='%23005EA2'/%3E%3Cpath d='M8 12h8M8 16h6' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#162E51" />
   <style>
     /* Loading preview: a still mock-up of the app's layout while Python starts in the browser */
-    #boot { position: fixed; inset: 0; z-index: 9999; display: flex; background: #fcfcfb; color: #1D1A17; overflow: hidden;
+    #boot { position: fixed; inset: 0; z-index: 9999; display: flex; background: #FFFFFF; color: #1B1B1B; overflow: hidden;
             font: 16px/1.5 Inter, "Source Sans 3", system-ui, sans-serif; transition: opacity .4s ease; }
     #boot.done { opacity: 0; pointer-events: none; }
-    #boot .side { flex: none; width: 300px; background: #FBF8F2; border-right: 1px solid #E7E0D3; padding: 72px 30px 0; }
+    #boot .side { flex: none; width: 300px; background: #F7F9FA; border-right: 1px solid #DFE1E2; padding: 72px 30px 0; }
     #boot .main { flex: 1; min-width: 0; padding: 56px 40px 0; overflow: hidden; }
     #boot .wrap { max-width: 1180px; margin: 0 auto; }
-    .sk { background: linear-gradient(90deg, #EFE9DE 25%, #F8F4ED 50%, #EFE9DE 75%); background-size: 200% 100%;
+    .sk { background: linear-gradient(90deg, #F0F0F0 25%, #F7F9FA 50%, #F0F0F0 75%); background-size: 200% 100%;
           animation: shimmer 1.6s linear infinite; border-radius: 8px; }
     .side .lbl { height: 14px; width: 45%; margin-bottom: 18px; } .side .in { height: 40px; margin-bottom: 18px; }
     .side .p { height: 11px; margin-bottom: 9px; } .side .p.s { width: 70%; }
-    #boot .head { position: relative; border: 1px solid #E7E0D3; border-radius: 18px; padding: 30px 30px 20px; background: #FBF8F2; overflow: hidden; }
-    #boot .head::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: #8C2335; }
-    #boot .eb { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #8C2335; }
-    #boot h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; margin: 8px 0 8px; letter-spacing: -.02em; font-weight: 800; }
-    #boot .sub { color: #45403A; margin: 0; max-width: 82ch; }
-    #boot .caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #E7E0D3; }
-    #boot .caps .sk { height: 30px; width: 170px; border-radius: 999px; } #boot .caps .sk.on { background: #8C2335; animation: none; width: 210px; }
-    #boot .drop { margin-top: 16px; border: 2px dashed #CFA3A8; border-radius: 18px; background: #FBF8F2; height: 200px; display: grid; place-items: center; }
+    #boot .head { position: relative; border: 1px solid #DFE1E2; border-radius: 6px; padding: 30px 30px 20px; background: #FFFFFF; overflow: hidden; }
+    #boot .head::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: #162E51; }
+    #boot .eb { font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #565C65; }
+    #boot h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; margin: 8px 0 8px; letter-spacing: -.02em; font-weight: 800; color: #162E51; }
+    #boot .sub { color: #565C65; margin: 0; max-width: 82ch; }
+    #boot .caps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #DFE1E2; }
+    #boot .caps .sk { height: 30px; width: 170px; border-radius: 999px; } #boot .caps .sk.on { background: #1A4480; animation: none; width: 210px; }
+    #boot .drop { margin-top: 16px; border: 2px dashed #A9AEB1; border-radius: 6px; background: #F7F9FA; height: 200px; display: grid; place-items: center; }
     #boot .drop .ic { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 10px; } #boot .drop .t1 { height: 16px; width: 230px; margin: 0 auto 10px; }
-    #boot .drop .t2 { height: 40px; width: 110px; margin: 0 auto; border-radius: 10px; background: #8C2335; animation: none; }
-    #boot .tabs { display: flex; gap: 22px; padding: 22px 4px 12px; border-bottom: 1px solid #E7E0D3; }
-    #boot .tabs .sk { height: 14px; width: 110px; } #boot .tabs .sk.on { background: #8C2335; animation: none; width: 70px; }
+    #boot .drop .t2 { height: 40px; width: 110px; margin: 0 auto; border-radius: 10px; background: #005EA2; animation: none; }
+    #boot .tabs { display: flex; gap: 22px; padding: 22px 4px 12px; border-bottom: 1px solid #DFE1E2; }
+    #boot .tabs .sk { height: 14px; width: 110px; } #boot .tabs .sk.on { background: #005EA2; animation: none; width: 70px; }
     #boot .chat { margin-top: 18px; height: 56px; border-radius: 14px; }
     #boot .status { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
-                    background: #3B0F17; color: #fff; border-radius: 999px; padding: 10px 18px 10px 14px; box-shadow: 0 10px 30px #3B0F1740;
+                    background: #162E51; color: #fff; border-radius: 999px; padding: 10px 18px 10px 14px; box-shadow: 0 10px 30px #162E5140;
                     font-size: 14px; max-width: calc(100% - 32px); }
     #boot .spin { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #ffffff40; border-top-color: #fff; animation: spin .8s linear infinite; }
-    #boot .status small { display: block; color: #E3C6CA; font-size: 12px; }
+    #boot .status small { display: block; color: #D9E8F6; font-size: 12px; }
     @keyframes shimmer { to { background-position: -200% 0; } }
     @keyframes spin { to { transform: rotate(360deg); } }
     @media (max-width: 760px) { #boot .side { display: none; } #boot .main { padding: 60px 16px 0; } #boot .tabs .sk:nth-child(n+4) { display: none; }
@@ -112,10 +112,10 @@
         // Same theme as .streamlit/config.toml on main
         streamlitConfig: {
           "theme.base": "light",
-          "theme.primaryColor": "#8C2335",
-          "theme.backgroundColor": "#fcfcfb",
-          "theme.secondaryBackgroundColor": "#f3f2ee",
-          "theme.textColor": "#0b0b0b",
+          "theme.primaryColor": "#005EA2",
+          "theme.backgroundColor": "#FFFFFF",
+          "theme.secondaryBackgroundColor": "#F0F0F0",
+          "theme.textColor": "#1B1B1B",
           "server.maxUploadSize": 50,
           "client.toolbarMode": "viewer",
         },
